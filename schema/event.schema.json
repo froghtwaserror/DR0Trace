@@ -1,0 +1,64 @@
+{
+  "$id": "https://dr0trace/schema/event.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "ts_qpc",
+    "pid",
+    "tid",
+    "type",
+    "addr",
+    "mod",
+    "off",
+    "stack"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "ts_qpc": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "hw",
+        "guard",
+        "status"
+      ]
+    },
+    "addr": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "mod": {
+      "type": "string"
+    },
+    "off": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]+$"
+    },
+    "drops": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stack": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+add_executable(target_app examples/target_app.cpp)
